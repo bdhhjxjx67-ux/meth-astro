@@ -1,0 +1,124 @@
+---
+import "../../../styles/global.css";
+
+const API_URL = import.meta.env.API_URL;
+
+type Match = {
+  MatchID: string | number;
+  League: string;
+  LeagueLogo: string;
+  Team1: string;
+  Team2: string;
+  Date: string;
+  Time: string;
+  IframeURL: string;
+};
+
+const { eventId } = Astro.params;
+
+let match: Match | null = null;
+
+try {
+  const res = await fetch(API_URL);
+  const data: Match[] = await res.json();
+
+  match = data.find((m) => String(m.MatchID) === String(eventId)) || null;
+} catch (err) {
+  console.log(err);
+}
+
+export const prerender = false;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+      {match ? `${match.Team1} vs ${match.Team2} - MethStreams` : "MethStreams"}
+    </title>
+
+    <meta
+      name="description"
+      content={match
+        ? `Watch ${match.Team1} vs ${match.Team2} live in the ${match.League} league on MethStreams. Enjoy fast and reliable streams of all matches.`
+        : "Watch live streams of your favorite basketball games for free on MethStreams. Fast, HD, and reliable streaming for all leagues."}
+    />
+    <meta
+      name="keywords"
+      content={match
+        ? `${match.League}, ${match.Team1}, ${match.Team2}, live stream, MethStreams, basketball online`
+        : "basketball live stream, MethStreams, HD streaming, sports streams"}
+    />
+  </head>
+
+  <body class="bg-[#000] text-white flex flex-col min-h-screen">
+    <header class="border-b border-zinc-800 px-6 py-4">
+      <h1 class="text-2xl font-bold text-white text-start">
+        <a href="/"> MethStreams </a>
+      </h1>
+    </header>
+
+    <main class="flex-grow flex items-start justify-center pt-10 px-5">
+      {
+        match ? (
+          <div class="w-full max-w-xl bg-[#222] rounded-2xl p-6 border border-[#333] text-center space-y-5">
+            <div class="flex items-center justify-center gap-2">
+              <img
+                src={match.LeagueLogo}
+                alt={match.League}
+                class="w-6 h-6 object-contain"
+              />
+              <span class="text-gray-300 text-sm font-medium">
+                {match.League}
+              </span>
+            </div>
+
+            <h2 class="text-xl font-bold">
+              {match.Team1} vs {match.Team2}
+            </h2>
+
+            <p class="text-gray-400 text-sm">
+              {match.Date} • {match.Time}
+            </p>
+
+            <a
+              href={`https://sportslivestreams1.pages.dev/watch.html?id=${match.MatchID}`}
+              target="_blank"
+              class="block w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 py-3 rounded-lg text-md font-semibold transition shadow-md"
+            >
+              ▶ Watch Live
+            </a>
+          </div>
+        ) : (
+          <div class="text-center mt-10">
+            <p class="text-red-400 text-lg mb-3">Match not found ❌</p>
+            <a href="/" class="text-blue-400 underline">
+              Go Back
+            </a>
+          </div>
+        )
+      }
+    </main>
+
+    <footer class="bg-[#222] border-t border-[#333] mt-10">
+      <div
+        class="max-w-7xl mx-auto px-5 py-6 text-center text-sm text-gray-400"
+      >
+        <p class="mb-3">© 2026 NBABOX Streams. All rights reserved.</p>
+
+        <div class="flex justify-center gap-6 mb-3">
+          <a href="/contact" class="hover:text-white">Contact</a>
+          <a href="/dmca" class="hover:text-white">DMCA</a>
+          <a href="/disclaimer" class="hover:text-white">Disclaimer</a>
+        </div>
+
+        <p class="max-w-2xl mx-auto text-xs text-gray-500">
+          NBABOX does not host or upload any media files. All streams are
+          third-party.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
