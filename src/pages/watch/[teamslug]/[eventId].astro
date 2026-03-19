@@ -19,7 +19,7 @@ const { eventId } = Astro.params;
 let match: Match | null = null;
 
 try {
-  const res = await fetch(API_URL);
+  const res = await fetch("https://opensheet.elk.sh/1ix5l3ZAUY3KM15cegwIv3lgfv1t6TlDQp7zsKAIK53s/1");
   const data: Match[] = await res.json();
 
   match = data.find((m) => String(m.MatchID) === String(eventId)) || null;
