@@ -9,5 +9,8 @@
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	"vars": {
+    "API_URL": "https://api.example.com"
+  }
 }
