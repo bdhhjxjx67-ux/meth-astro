@@ -13,5 +13,5 @@ enabled = true
 [vars]
 API_URL = "https://api.example.com"
 
-# For Pages deployment, add this:
+# For Pages deployment
 pages_build_output_dir = "./dist"
